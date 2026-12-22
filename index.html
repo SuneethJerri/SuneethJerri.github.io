@@ -5,11 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Suneeth Jerri — RL &amp; robotics research</title>
 <meta name="description" content="Suneeth Jerri works on and studies reinforcement learning and stochastic approximation.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' text-anchor='middle' fill='%23ff8a1f'%3ESJ%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Suneeth Jerri — RL &amp; robotics research">
 <meta property="og:description" content="Reinforcement learning and stochastic approximation.">
 <meta property="og:url" content="https://suneethjerri.github.io/">
 <script>
+  /* add ?placeholders to the URL to see empty image/video slots as dashed boxes */
+  if (location.search.indexOf('placeholders') > -1) document.documentElement.classList.add('dev');
   /* bars animate only when the browser can observe visibility and motion is allowed; otherwise they stay in their final state */
   (function () {
     if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -55,14 +59,14 @@
   .btn.primary:hover { background: #ffa04d; text-decoration: none; }
   .btn.secondary:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); text-decoration: none; }
   .btn:active { transform: translateY(1px); }
-  nav { font: .9rem var(--mono); display: flex; gap: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
+  nav { font: .9rem var(--mono); display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
   nav a { color: var(--muted); text-decoration: none; padding: .75rem 0; }
   nav a, .links a { transition: color .15s ease-out; }
   nav a:hover { color: var(--accent); }
 
   section { padding: 3.5rem 0 .5rem; }
   h2 { font: 600 1.5rem/1.2 var(--mono); margin: 0 0 2rem; }
-  #thesis > h2, #projects > h2 { margin-bottom: 1rem; }
+  #about > h2, #thesis > h2, #projects > h2 { margin-bottom: 1rem; }
 
   .project { border-top: 1px solid var(--line); padding: 2.5rem 0 2rem; }
   .project:first-of-type { border-top: 0; padding-top: 1rem; }
@@ -71,7 +75,7 @@
   .project p { margin: 0 0 1.5rem; max-width: 42rem; }
   .project p.tags { margin-bottom: 1.25rem; }
   .links { font: .9rem var(--mono); display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.25rem; color: var(--muted); margin: 1.5rem 0 0 !important; }
-  .links a { padding: .35rem 0; }
+  .links a { padding: .6rem 0; }
 
   /* result charts: bar width comes from --v (0-100); every value is also printed as text */
   .fig { font: .9rem var(--mono); margin: 0 0 2rem; }
@@ -94,7 +98,7 @@
   .flow b { color: var(--accent); font-weight: 400; }
 
   /* claim left, evidence right when the projects column is wide enough */
-  #thesis, #projects { container: proj / inline-size; }
+  #about, #thesis, #projects { container: proj / inline-size; }
   @container proj (min-width: 50rem) {
     .project { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; grid-template-rows: auto auto auto 1fr; column-gap: 3rem; }
     .project > * { grid-column: 1; }
@@ -107,11 +111,27 @@
     .figs .row dt { grid-row: 1; grid-column: 1; }
     .figs .flow { margin: 0; }
   }
+  .facts { margin: 0; }
+  .facts > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .75rem; padding: .75rem 0; border-top: 1px solid var(--line); }
+  .facts dt { font: .875rem/1.6 var(--mono); color: var(--muted); }
+  .facts dd { margin: 0; font: .95rem/1.55 var(--sans); }
+  .facts dd span { display: block; color: var(--muted); font-size: .875rem; margin-top: .15rem; }
+  /* media slots: hidden until the file exists; ?placeholders shows empty ones as dashed boxes */
+  .media { margin: 0 0 1.5rem; }
+  .media img, .media video { color: transparent; display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; box-shadow: 0 0 0 1px var(--line); }
+  .media.avatar { width: 6.5rem; margin: 0 0 1.5rem; }
+  .media.avatar img { aspect-ratio: 1; }
+  .media.empty { display: none; }
+  .media.empty img { display: none; }
+  .dev .media.empty { display: grid; place-items: center; aspect-ratio: 16 / 9; border: 1px dashed var(--edge); border-radius: 4px; color: var(--muted); font: .8rem var(--mono); text-align: center; padding: .5rem; }
+  .dev .media.avatar.empty { aspect-ratio: 1; }
+  .dev .media.empty::after { content: attr(data-slot); }
   #about h3 { font: 600 .95rem var(--mono); color: var(--muted); margin: 2rem 0 .5rem; }
   #about p, #about ul { max-width: 38rem; margin: 0 0 1rem; }
   #about ul { padding-left: 1.1rem; }
   #about li { margin-bottom: .4rem; }
-  footer { padding: 3rem 0 4rem; font: .9rem var(--mono); color: var(--muted); display: flex; justify-content: space-between; }
+  footer a { padding: .7rem 0; }
+  footer { padding: 3rem 0 4rem; font: .9rem var(--mono); color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
   /* desktop: identity as a sticky left column, projects use the right two thirds */
   @media (min-width: 70rem) {
     .layout { max-width: 88rem; padding: 0 3.5rem; display: grid; grid-template-columns: 20rem minmax(0, 1fr); column-gap: 4rem; }
@@ -125,6 +145,7 @@
     header { position: sticky; top: 0; align-self: start; }
   }
   @media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }
+  @media (max-width: 24rem) { h1 { font-size: 2rem; } }
   @media (max-width: 34rem) {
     .row { grid-template-columns: 1fr 5.5rem; row-gap: .25rem; }
     .row .track { grid-column: 1 / -1; grid-row: 2; }
@@ -134,8 +155,17 @@
 </style>
 </head>
 <body>
+<!--
+  Media slots. Drop a file into images/ with the exact name and it appears; no code change needed.
+    profile.jpg  your photo (square works best)
+    thesis.jpg   spsa.jpg   vlm.jpg   tickerql.jpg   uav.jpg   (16:9 works best, cropped to fit)
+  To use a video in a slot, replace its <img ...> with:
+    <video src="images/spsa.mp4" autoplay muted loop playsinline preload="metadata" onerror="this.closest('.media').classList.add('empty')"></video>
+  Preview the empty slots at index.html?placeholders
+-->
 <div class="layout">
 <header>
+  <figure class="media avatar" data-slot="images/profile.jpg"><img src="images/profile.jpg" alt="Photo of Suneeth Jerri" decoding="async" onerror="this.closest('.media').classList.add('empty')"></figure>
   <h1>Suneeth Jerri</h1>
   <p class="affil">M.Tech, Robotics &amp; Machine Intelligence · IIIT Allahabad</p>
   <p class="lede">I work on and study reinforcement learning and stochastic approximation.</p>
@@ -149,13 +179,19 @@
 <main>
   <section id="about">
     <h2>About</h2>
-    <p>I'm an M.Tech student in Robotics and Machine Intelligence at IIIT Allahabad. I'm interested in reinforcement learning and stochastic approximation, and I'm trying to understand the math behind them and why they work the way they do.</p>
-    <p>Right now I'm looking at two-timescale stochastic approximation, constrained optimisation, and how the choice of perturbations affects SPSA.</p>
-    <h3>Education</h3>
-    <ul>
-      <li>M.Tech, Information Technology (Robotics &amp; Machine Intelligence), IIIT Allahabad · 2025–2027 · CGPA 8.17 / 10</li>
-      <li>B.Tech, Computer Science and Engineering, Keshav Memorial Institute of Technology · 2020–2024 · CGPA 7.53 / 10</li>
-    </ul>
+    <article class="project">
+      <p>I'm an M.Tech student in Robotics and Machine Intelligence at IIIT Allahabad. I'm interested in reinforcement learning and stochastic approximation, and I'm trying to understand the math behind them and why they work the way they do.</p>
+      <p>Right now I'm looking at two-timescale stochastic approximation, constrained optimisation, and how the choice of perturbations affects SPSA.</p>
+      <div class="figs">
+        <figure class="fig">
+          <figcaption>Education</figcaption>
+          <dl class="facts">
+            <div><dt>2025–2027</dt><dd>M.Tech, Information Technology (Robotics &amp; Machine Intelligence)<span>IIIT Allahabad · CGPA 8.17 / 10</span></dd></div>
+            <div><dt>2020–2024</dt><dd>B.Tech, Computer Science and Engineering<span>Keshav Memorial Institute of Technology · CGPA 7.53 / 10</span></dd></div>
+          </dl>
+        </figure>
+      </div>
+    </article>
   </section>
 
   <section id="thesis">
@@ -163,8 +199,20 @@
     <article class="project">
       <h3>Benchmark Validity &amp; Continual Learning under Distribution Shift</h3>
       <p class="tags">Python · PyTorch · continual learning · encrypted traffic classification</p>
-      <p>My M.Tech thesis studies how continual-learning methods are evaluated under distribution shift, using encrypted traffic classification as the testbed. The results are unpublished and a paper is in preparation.</p>
-      <p class="links"><span>M.Tech thesis · ongoing</span></p>
+      <p>My M.Tech thesis studies how continual-learning methods are evaluated under distribution shift, using encrypted traffic classification as the testbed.</p>
+      <div class="figs">
+        <figure class="media" data-slot="images/thesis.jpg"><img src="images/thesis.jpg" alt="Figure or diagram from the thesis" decoding="async" onerror="this.closest('.media').classList.add('empty')"></figure>
+        <figure class="fig">
+          <figcaption>At a glance</figcaption>
+          <dl class="facts">
+            <div><dt>status</dt><dd>ongoing, 2025 to present</dd></div>
+            <div><dt>area</dt><dd>continual learning under distribution shift</dd></div>
+            <div><dt>testbed</dt><dd>encrypted traffic classification</dd></div>
+            <div><dt>stack</dt><dd>Python, PyTorch</dd></div>
+            <div><dt>results</dt><dd>unpublished, paper in preparation</dd></div>
+          </dl>
+        </figure>
+      </div>
     </article>
   </section>
 
@@ -176,6 +224,7 @@
       <p class="tags">RL · constrained SPSA · LiDAR control</p>
       <p>I tuned a Follow-the-Gap LiDAR controller over 22 circuits (17 train, 5 test). SPSA is a gradient-free way to tune parameters from rollouts, and the constrained version adds a completion constraint: lap time is minimised only while the controller keeps finishing laps. The shipped controller never ran on the 5 test circuits. It finished one unseen circuit (Montreal) at 0.540 of the untuned lap time, and an earlier controller from the same method finished all 5 test circuits at 0.685. How the controller was parameterised mattered more than which optimiser I used.</p>
       <div class="figs">
+        <figure class="media" data-slot="images/spsa.jpg"><img src="images/spsa.jpg" alt="Sim-racing controller driving a lap" decoding="async" onerror="this.closest('.media').classList.add('empty')"></figure>
       <figure class="fig">
         <figcaption>Lap time on the 17 training circuits, relative to the untuned controller</figcaption>
         <dl>
@@ -200,6 +249,7 @@
       <p class="tags">PyTorch · Qwen2-VL · LoRA · GroundingDINO · SAM</p>
       <p>Vision-language models sometimes describe objects that are not in the image. I added a loss that ties the model's attention to where objects actually are, trained with masks produced automatically from COCO captions, GroundingDINO and SAM. Hallucinated objects on CHAIR fell by nearly 50%.</p>
       <div class="figs">
+        <figure class="media" data-slot="images/vlm.jpg"><img src="images/vlm.jpg" alt="Example of the VLM before and after grounding" decoding="async" onerror="this.closest('.media').classList.add('empty')"></figure>
       <figure class="fig">
         <figcaption>POPE precision (higher is better)</figcaption>
         <dl>
@@ -217,6 +267,7 @@
       <p class="tags">Python · FastAPI · PostgreSQL · React/TypeScript</p>
       <p>A text-to-SQL analytics platform over 135 assets and 106K rows, where an LLM writes the queries but cannot change the data. It runs on a read-only Postgres role, with AST validation and read-only transactions, and 33 adversarial tests check the boundary. Doing the aggregation in SQL cut correlation-matrix payloads 25×.</p>
       <div class="figs">
+        <figure class="media" data-slot="images/tickerql.jpg"><img src="images/tickerql.jpg" alt="TickerQL screenshot" decoding="async" onerror="this.closest('.media').classList.add('empty')"></figure>
       <figure class="fig">
         <figcaption>Correlation-matrix payload size</figcaption>
         <dl>
@@ -233,6 +284,7 @@
       <p class="tags">YOLOv7 · SORT · DroneKit · Pixhawk · Raspberry Pi 4</p>
       <p>A drone that detects a target and keeps it centred in frame, built with a teammate. YOLOv7 reached over 90% AP on a roughly 1000-image single-class set. Detection runs on a ground station, which sends target coordinates back over telemetry.</p>
       <div class="figs">
+        <figure class="media" data-slot="images/uav.jpg"><img src="images/uav.jpg" alt="The UAV tracking a target" decoding="async" onerror="this.closest('.media').classList.add('empty')"></figure>
       <p class="flow">camera <b>→</b> ground station (YOLOv7 + SORT) <b>→</b> telemetry <b>→</b> Pixhawk <b>→</b> target stays centred</p>
       </div>
       <p class="links"><span>team project</span><a href="https://github.com/SuneethJerri/Object-Detection-and-Tracking-using-UAV">code →</a></p>
