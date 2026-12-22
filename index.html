@@ -152,18 +152,8 @@
     <article class="project">
       <h3>Benchmark Validity &amp; Continual Learning under Distribution Shift</h3>
       <p class="tags">Python · PyTorch · continual learning · encrypted traffic classification</p>
-      <p>My thesis started from a widely used encrypted-traffic drift benchmark (ISCX to VNAT). A probe on the pcap link-layer type alone separates the two datasets at about 100%, so most of the apparent drift is a capture artifact, not concept drift. Rewriting only the capture wrapper changed the result.</p>
-      <p>Before building a controller that learns when to retrain, I tested whether timing matters. An oracle schedule gained nothing over the best fixed one at matched compute across 5 configurations, using a threshold I pre-registered and froze before reading results. On these drift settings, whether to adapt mattered more than when.</p>
-      <div class="figs">
-        <figure class="fig">
-          <figcaption>VNAT transfer accuracy across 4 architectures</figcaption>
-          <dl>
-            <div class="row"><dt>original capture</dt><dd class="track" aria-hidden="true"><i style="--v:3.78"></i></dd><dd class="val">3.78%</dd></div>
-            <div class="row hi"><dt>rewritten wrapper</dt><dd class="track" aria-hidden="true"><i style="--v:98.03"></i></dd><dd class="val">98.03%</dd></div>
-          </dl>
-        </figure>
-      </div>
-      <p class="links"><span>M.Tech thesis · ongoing</span><span>no public repo yet</span></p>
+      <p>My M.Tech thesis studies how continual-learning methods are evaluated under distribution shift, using encrypted traffic classification as the testbed. The results are unpublished and a paper is in preparation.</p>
+      <p class="links"><span>M.Tech thesis · ongoing</span></p>
     </article>
   </section>
 
@@ -240,7 +230,7 @@
 
   <section id="about">
     <h2>About</h2>
-    <p>I'm an M.Tech student in Robotics and Machine Intelligence at IIIT Allahabad. Most of what I do comes down to one question: does the result hold up? I've asked it of a racing controller (constrained SPSA against CMA-ES and random search at the same budget), of a drift benchmark that turned out to measure how the data was captured, and of a loss meant to stop vision-language models from inventing objects.</p>
+    <p>I'm an M.Tech student in Robotics and Machine Intelligence at IIIT Allahabad. Most of what I do comes down to one question: does the result hold up? I've asked it of a racing controller (constrained SPSA against CMA-ES and random search at the same budget) and of a loss meant to stop vision-language models from inventing objects.</p>
     <p>Alongside the research I build the systems around the models: a text-to-SQL platform where the LLM can't write to the database, and a drone that tracks a target.</p>
     <p>I also teach. I'm a teaching assistant for Cybersecurity and for Computer Graphics &amp; Visualization at IIIT Allahabad.</p>
     <h3>Education</h3>
