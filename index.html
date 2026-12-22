@@ -21,7 +21,7 @@
   html { scrollbar-color: var(--edge) var(--bg); }
   body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.7 var(--sans); }
   ::selection { background: var(--accent); color: var(--on-accent); }
-  .layout { max-width: 46rem; margin: 0 auto; padding: 0 1.5rem; }
+  .layout { max-width: 58rem; margin: 0 auto; padding: 0 1.5rem; }
   a { color: var(--accent); text-underline-offset: 3px; }
   a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
@@ -67,21 +67,35 @@
   .flow { font: .9rem/1.8 var(--mono); color: var(--muted); }
   .flow b { color: var(--accent); font-weight: 400; }
 
+  /* claim left, evidence right when the projects column is wide enough */
+  #projects { container: proj / inline-size; }
+  @container proj (min-width: 50rem) {
+    .project { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; grid-template-rows: auto auto auto 1fr; column-gap: 3rem; }
+    .project > * { grid-column: 1; }
+    .project > .figs { grid-column: 2; grid-row: 1 / -1; padding-top: .35rem; }
+    .project > .links { align-self: start; margin-top: 0 !important; }
+    .figs .fig:last-child { margin-bottom: 0; }
+    .figs .row { grid-template-columns: 1fr 5.5rem; row-gap: .25rem; }
+    .figs .row .track { grid-column: 1 / -1; grid-row: 2; }
+    .figs .row .val { grid-row: 1; grid-column: 2; }
+    .figs .row dt { grid-row: 1; grid-column: 1; }
+    .figs .flow { margin: 0; }
+  }
   #about h3 { font: 600 .95rem var(--mono); color: var(--muted); margin: 2rem 0 .5rem; }
   #about p, #about ul { max-width: 38rem; margin: 0; }
   #about ul { padding-left: 1.1rem; }
   #about li { margin-bottom: .4rem; }
   footer { padding: 3rem 0 4rem; font: .9rem var(--mono); color: var(--muted); display: flex; justify-content: space-between; }
   /* desktop: identity as a sticky left column, projects use the right two thirds */
-  @media (min-width: 64rem) {
-    .layout { max-width: 84rem; padding: 0 3.5rem; display: grid; grid-template-columns: 23rem minmax(0, 1fr); column-gap: 5rem; }
+  @media (min-width: 70rem) {
+    .layout { max-width: 88rem; padding: 0 3.5rem; display: grid; grid-template-columns: 20rem minmax(0, 1fr); column-gap: 4rem; }
     header { padding-top: 4.5rem; }
-    h1 { font-size: 2.75rem; }
+    h1 { font-size: 2.4rem; }
     .lede { font-size: 1.15rem; }
     section:first-child { padding-top: 4.5rem; }
     footer { grid-column: 1 / -1; }
   }
-  @media (min-width: 64rem) and (min-height: 46rem) {
+  @media (min-width: 70rem) and (min-height: 46rem) {
     header { position: sticky; top: 0; align-self: start; }
   }
   @media (max-width: 34rem) {
@@ -113,6 +127,7 @@
       <h3>Constrained SPSA for Autonomous Sim Racing</h3>
       <p class="tags">RL · constrained SPSA · LiDAR control</p>
       <p>I tuned a Follow-the-Gap LiDAR controller over 22 circuits (17 train, 5 test). SPSA is a gradient-free way to tune parameters from noisy runs, and the constrained version has to finish every lap. How the controller was parameterised mattered more than which optimiser I used.</p>
+      <div class="figs">
       <figure class="fig">
         <figcaption>Lap time on the 17 training circuits, relative to the untuned controller</figcaption>
         <dl>
@@ -128,6 +143,7 @@
           <div class="row"><dt>random search</dt><dd class="track" aria-hidden="true"><i style="--v:78.2"></i></dd><dd class="val">13.3 / 17</dd></div>
         </dl>
       </figure>
+      </div>
       <p class="links"><span>2026</span><a href="https://github.com/SuneethJerri/constrained-spsa-racing">code →</a></p>
     </article>
 
@@ -135,6 +151,7 @@
       <h3>Benchmark Validity &amp; Continual Learning under Distribution Shift</h3>
       <p class="tags">Python · PyTorch · continual learning · encrypted traffic</p>
       <p>A widely used encrypted-traffic drift benchmark turned out to be largely a capture artifact in the pcap link layer, not concept drift. Rewriting only the capture wrapper changed the result. Separately, an oracle retraining schedule gained nothing over the best fixed one, so on these drift settings when to adapt mattered less than whether to.</p>
+      <div class="figs">
       <figure class="fig">
         <figcaption>VNAT transfer accuracy across 4 architectures</figcaption>
         <dl>
@@ -142,6 +159,7 @@
           <div class="row hi"><dt>rewritten wrapper</dt><dd class="track" aria-hidden="true"><i style="--v:98.03"></i></dd><dd class="val">98.03%</dd></div>
         </dl>
       </figure>
+      </div>
       <p class="links"><span>M.Tech thesis · ongoing</span><span>no public repo yet</span></p>
     </article>
 
@@ -149,6 +167,7 @@
       <h3>Attention-Grounded VLM Regularization</h3>
       <p class="tags">PyTorch · Qwen2-VL · LoRA · GroundingDINO · SAM</p>
       <p>Vision-language models sometimes describe objects that are not in the image. I added a loss that ties the model's attention to where objects actually are, trained with masks produced automatically from COCO captions, GroundingDINO and SAM. Hallucinated objects on CHAIR fell by nearly 50%.</p>
+      <div class="figs">
       <figure class="fig">
         <figcaption>POPE precision (higher is better)</figcaption>
         <dl>
@@ -157,6 +176,7 @@
         </dl>
         <p class="note">+9.82 points</p>
       </figure>
+      </div>
       <p class="links"><span>2026 · ongoing</span><span>no public repo yet</span></p>
     </article>
 
@@ -164,6 +184,7 @@
       <h3>TickerQL</h3>
       <p class="tags">Python · FastAPI · PostgreSQL · React/TypeScript</p>
       <p>A text-to-SQL analytics platform over 135 assets and 106K rows, where an LLM writes the queries but cannot change the data. It runs on a read-only Postgres role, with AST validation and read-only transactions, and 33 adversarial tests check the boundary. Doing the aggregation in SQL cut correlation-matrix payloads 25×.</p>
+      <div class="figs">
       <figure class="fig">
         <figcaption>Correlation-matrix payload size</figcaption>
         <dl>
@@ -171,6 +192,7 @@
           <div class="row hi"><dt>after</dt><dd class="track" aria-hidden="true"><i style="--v:4"></i></dd><dd class="val">67 kB</dd></div>
         </dl>
       </figure>
+      </div>
       <p class="links"><span>2026</span><a href="https://github.com/SuneethJerri/tickerql">code →</a><a href="https://tickerql.vercel.app">live →</a></p>
     </article>
 
@@ -178,7 +200,9 @@
       <h3>UAV Object Detection and Tracking</h3>
       <p class="tags">YOLOv7 · SORT · DroneKit · Pixhawk · Raspberry Pi 4</p>
       <p>A drone that detects a target and keeps it centred in frame, built with a teammate. YOLOv7 reached over 90% AP on a roughly 1000-image single-class set. Detection runs on a ground station, which sends target coordinates back over telemetry.</p>
+      <div class="figs">
       <p class="flow">camera <b>→</b> ground station (YOLOv7 + SORT) <b>→</b> telemetry <b>→</b> Pixhawk <b>→</b> target stays centred</p>
+      </div>
       <p class="links"><span>team project</span><a href="https://github.com/SuneethJerri/Object-Detection-and-Tracking-using-UAV">code →</a></p>
     </article>
   </section>
