@@ -3,62 +3,197 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Suneeth Jerri — Developer</title>
-<meta name="description" content="Portfolio of Suneeth Jerri.">
+<title>Suneeth Jerri — RL &amp; robotics research</title>
+<meta name="description" content="Suneeth Jerri builds controllers and learning systems for robots and agents: reinforcement learning, constrained optimisation, vision-language models.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Suneeth Jerri — RL &amp; robotics research">
+<meta property="og:description" content="Controllers and learning systems for robots and agents, with the numbers and the baselines they beat.">
+<meta property="og:url" content="https://suneethjerri.github.io/">
 <style>
-  :root { color-scheme: light dark; --accent: #4f46e5; }
-  body { font: 18px/1.6 system-ui, sans-serif; max-width: 42rem; margin: 0 auto; padding: 1rem; }
-  a { color: var(--accent); }
-  h1 { font-size: 3rem; line-height: 1.1; margin: 2rem 0 .5rem; }
-  h2 { font-size: 1.5rem; }
-  section { margin: 3rem 0; }
-  .project { margin: 1.5rem 0; }
-  .project h3 { margin: 0; }
-  nav a { margin-right: 1rem; }
+  :root {
+    --bg: #0e1116; --fg: #d8dee9; --muted: #98a2b3; --line: #262c36;
+    --accent: #6ee7b7; --on-accent: #0e1116; --bar: #222a35; --edge: #3d4757;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #fbfbf8; --fg: #1d2430; --muted: #566171; --line: #dcdfe4;
+            --accent: #0b7a57; --on-accent: #ffffff; --bar: #e6e9ed; --edge: #9aa3af; color-scheme: light; }
+  }
+  * { box-sizing: border-box; }
+  html { scrollbar-color: var(--edge) var(--bg); }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.65 var(--sans); }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  main, header, footer { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  header { padding-top: 3.5rem; }
+  h1 { font-family: var(--mono); font-weight: 700; font-size: 2.5rem; line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 .5rem; }
+  @media (min-width: 40rem) { h1 { font-size: 3.5rem; } }
+  .affil { font: .9rem var(--mono); color: var(--muted); margin: 0 0 1.5rem; }
+  .lede { font-size: 1.3rem; line-height: 1.5; max-width: 36rem; margin: 0 0 1.5rem; text-wrap: pretty; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0 0 1.5rem; }
+  .btn { font: 600 .95rem var(--mono); text-decoration: none; padding: .7rem 1.1rem; border: 1px solid var(--accent); border-radius: 4px; }
+  .btn.primary { background: var(--accent); color: var(--on-accent); }
+  .btn.secondary { color: var(--accent); }
+  .btn:hover { text-decoration: underline; }
+  nav { font: .9rem var(--mono); display: flex; gap: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
+  nav a { color: var(--muted); text-decoration: none; padding: .75rem 0; }
+  nav a:hover { color: var(--accent); }
+
+  section { padding: 2.5rem 0 .5rem; }
+  h2 { font: 600 1.35rem/1.2 var(--mono); margin: 0 0 1.5rem; }
+  #projects > h2 { margin-bottom: .5rem; }
+
+  .project { border-top: 1px solid var(--line); padding: 1.5rem 0 1rem; }
+  .project:first-of-type { border-top: 0; }
+  .project h3 { font: 600 1.1rem/1.35 var(--mono); margin: 0 0 .25rem; text-wrap: balance; }
+  .tags { font: .875rem var(--mono); color: var(--muted); margin: 0 0 .75rem; }
+  .project p { margin: 0 0 1rem; max-width: 40rem; }
+  .project p.tags { margin-bottom: .75rem; }
+  .links { font: .9rem var(--mono); display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; color: var(--muted); margin: 1rem 0 0 !important; }
+  .links a { padding: .35rem 0; }
+
+  /* result charts: bar width comes from --v (0-100); every value is also printed as text */
+  .fig { font: .9rem var(--mono); margin: 0 0 1rem; max-width: 40rem; }
+  .fig figcaption { color: var(--muted); margin-bottom: .5rem; }
+  .fig dl { margin: 0; }
+  .row { display: grid; grid-template-columns: 9.5rem 1fr 5.5rem; gap: .6rem; align-items: center; margin: .35rem 0; }
+  .row dt, .row dd { margin: 0; }
+  .track { background: var(--bar); box-shadow: inset 0 0 0 1px var(--edge); height: .8rem; border-radius: 2px; overflow: hidden; }
+  .track i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--muted); }
+  .row.hi .track i { background: var(--accent); }
+  .row.hi { color: var(--accent); }
+  .val { text-align: right; font-variant-numeric: tabular-nums; }
+  .note { color: var(--muted); margin: .4rem 0 0; }
+  .flow { font: .9rem/1.8 var(--mono); color: var(--muted); }
+  .flow b { color: var(--accent); font-weight: 400; }
+
+  #about h3 { font: 600 .95rem var(--mono); color: var(--muted); margin: 1.5rem 0 .25rem; }
+  #about p, #about ul { max-width: 38rem; margin: 0; }
+  #about ul { padding-left: 1.1rem; }
+  footer { padding: 2.5rem 1.25rem 4rem; font: .9rem var(--mono); color: var(--muted); display: flex; justify-content: space-between; }
+  @media (max-width: 34rem) {
+    .row { grid-template-columns: 1fr 5.5rem; row-gap: .25rem; }
+    .row .track { grid-column: 1 / -1; grid-row: 2; }
+    .row .val { grid-row: 1; grid-column: 2; }
+    .row dt { grid-row: 1; grid-column: 1; }
+  }
 </style>
 </head>
 <body>
 <header>
   <h1>Suneeth Jerri</h1>
-  <p>M.Tech student (Robotics &amp; Machine Intelligence) at IIIT Allahabad. I work on reinforcement learning, continual learning and vision-language models, and build ML-backed web apps.</p>
-  <nav><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <p class="affil">M.Tech, Robotics &amp; Machine Intelligence · IIIT Allahabad</p>
+  <p class="lede">I build controllers and learning systems for robots and agents: reinforcement learning, constrained optimisation and vision-language models. I also check whether the benchmarks measure what they claim to.</p>
+  <p class="actions">
+    <a class="btn primary" href="mailto:suneeth47@gmail.com">Email me</a>
+    <a class="btn secondary" href="cv-suneeth-jerri-portfolio.pdf">CV (PDF)</a>
+  </p>
+  <nav aria-label="Sections"><a href="#projects">projects</a><a href="#about">about</a><a href="#contact">contact</a></nav>
 </header>
 
 <main>
   <section id="projects">
     <h2>Projects</h2>
-    <div class="project">
-      <h3><a href="https://github.com/SuneethJerri/constrained-spsa-racing">Constrained SPSA for Autonomous Sim Racing</a></h3>
-      <p>RL, constrained SPSA, LiDAR control. Tuned a Follow-the-Gap controller over 22 circuits; it finishes 17/17 training circuits about 40% faster than the untuned baseline, and beat CMA-ES and random search at the same rollout budget.</p>
-    </div>
-    <div class="project">
+
+    <article class="project">
+      <h3>Constrained SPSA for Autonomous Sim Racing</h3>
+      <p class="tags">RL · constrained SPSA · LiDAR control</p>
+      <p>I tuned a Follow-the-Gap LiDAR controller over 22 circuits (17 train, 5 test). SPSA is a gradient-free way to tune parameters from noisy runs, and the constrained version has to finish every lap. How the controller was parameterised mattered more than which optimiser I used.</p>
+      <figure class="fig">
+        <figcaption>Lap time on the 17 training circuits, relative to the untuned controller</figcaption>
+        <dl>
+          <div class="row"><dt>untuned</dt><dd class="track" aria-hidden="true"><i style="--v:100"></i></dd><dd class="val">1.000</dd></div>
+          <div class="row hi"><dt>constrained SPSA</dt><dd class="track" aria-hidden="true"><i style="--v:59.6"></i></dd><dd class="val">0.596</dd></div>
+        </dl>
+      </figure>
+      <figure class="fig">
+        <figcaption>Training circuits finished at the same rollout budget (3 seeds)</figcaption>
+        <dl>
+          <div class="row hi"><dt>constrained SPSA</dt><dd class="track" aria-hidden="true"><i style="--v:100"></i></dd><dd class="val">17.0 / 17</dd></div>
+          <div class="row"><dt>CMA-ES</dt><dd class="track" aria-hidden="true"><i style="--v:84.1"></i></dd><dd class="val">14.3 / 17</dd></div>
+          <div class="row"><dt>random search</dt><dd class="track" aria-hidden="true"><i style="--v:78.2"></i></dd><dd class="val">13.3 / 17</dd></div>
+        </dl>
+      </figure>
+      <p class="links"><span>2026</span><a href="https://github.com/SuneethJerri/constrained-spsa-racing">code →</a></p>
+    </article>
+
+    <article class="project">
       <h3>Benchmark Validity &amp; Continual Learning under Distribution Shift</h3>
-      <p>M.Tech thesis, PyTorch. Showed a popular encrypted-traffic drift benchmark is largely a capture artifact: fixing the capture wrapper raised VNAT transfer accuracy from 3.78% to 98.03%.</p>
-    </div>
-    <div class="project">
+      <p class="tags">Python · PyTorch · continual learning · encrypted traffic</p>
+      <p>A widely used encrypted-traffic drift benchmark turned out to be largely a capture artifact in the pcap link layer, not concept drift. Rewriting only the capture wrapper changed the result. Separately, an oracle retraining schedule gained nothing over the best fixed one, so on these drift settings when to adapt mattered less than whether to.</p>
+      <figure class="fig">
+        <figcaption>VNAT transfer accuracy across 4 architectures</figcaption>
+        <dl>
+          <div class="row"><dt>original capture</dt><dd class="track" aria-hidden="true"><i style="--v:3.78"></i></dd><dd class="val">3.78%</dd></div>
+          <div class="row hi"><dt>rewritten wrapper</dt><dd class="track" aria-hidden="true"><i style="--v:98.03"></i></dd><dd class="val">98.03%</dd></div>
+        </dl>
+      </figure>
+      <p class="links"><span>M.Tech thesis · ongoing</span><span>no public repo yet</span></p>
+    </article>
+
+    <article class="project">
       <h3>Attention-Grounded VLM Regularization</h3>
-      <p>Qwen2-VL, LoRA, GroundingDINO, SAM. An attention-grounding loss with an automated pseudo-labeling pipeline that cut hallucinated objects by nearly 50% on CHAIR and raised POPE precision from 75.18% to 85.00%.</p>
-    </div>
-    <div class="project">
-      <h3><a href="https://github.com/SuneethJerri/tickerql">TickerQL</a> · <a href="https://tickerql.vercel.app">Live</a></h3>
-      <p>Agentic text-to-SQL analytics platform over 135 assets and 106K rows. The LLM can't write to the database (read-only role, AST validation, 33 adversarial tests). FastAPI, Postgres, React/TypeScript, deployed on Neon, Render and Vercel.</p>
-    </div>
-    <div class="project">
-      <h3><a href="https://github.com/SuneethJerri/Object-Detection-and-Tracking-using-UAV">UAV Object Detection and Tracking</a></h3>
-      <p>A drone that detects and follows a target, built with a teammate. YOLOv7 detection (over 90% AP on a roughly 1000-image single-class set) and SORT tracking run on a ground station, which sends coordinates back to a Pixhawk and Raspberry Pi 4 drone over telemetry.</p>
-    </div>
+      <p class="tags">PyTorch · Qwen2-VL · LoRA · GroundingDINO · SAM</p>
+      <p>Vision-language models sometimes describe objects that are not in the image. I added a loss that ties the model's attention to where objects actually are, trained with masks produced automatically from COCO captions, GroundingDINO and SAM. Hallucinated objects on CHAIR fell by nearly 50%.</p>
+      <figure class="fig">
+        <figcaption>POPE precision (higher is better)</figcaption>
+        <dl>
+          <div class="row"><dt>baseline</dt><dd class="track" aria-hidden="true"><i style="--v:75.18"></i></dd><dd class="val">75.18%</dd></div>
+          <div class="row hi"><dt>grounded</dt><dd class="track" aria-hidden="true"><i style="--v:85"></i></dd><dd class="val">85.00%</dd></div>
+        </dl>
+        <p class="note">+9.82 points</p>
+      </figure>
+      <p class="links"><span>2026 · ongoing</span><span>no public repo yet</span></p>
+    </article>
+
+    <article class="project">
+      <h3>TickerQL</h3>
+      <p class="tags">Python · FastAPI · PostgreSQL · React/TypeScript</p>
+      <p>A text-to-SQL analytics platform over 135 assets and 106K rows, where an LLM writes the queries but cannot change the data. It runs on a read-only Postgres role, with AST validation and read-only transactions, and 33 adversarial tests check the boundary. Doing the aggregation in SQL cut correlation-matrix payloads 25×.</p>
+      <figure class="fig">
+        <figcaption>Correlation-matrix payload size</figcaption>
+        <dl>
+          <div class="row"><dt>before</dt><dd class="track" aria-hidden="true"><i style="--v:100"></i></dd><dd class="val">1.66 MB</dd></div>
+          <div class="row hi"><dt>after</dt><dd class="track" aria-hidden="true"><i style="--v:4"></i></dd><dd class="val">67 kB</dd></div>
+        </dl>
+      </figure>
+      <p class="links"><span>2026</span><a href="https://github.com/SuneethJerri/tickerql">code →</a><a href="https://tickerql.vercel.app">live →</a></p>
+    </article>
+
+    <article class="project">
+      <h3>UAV Object Detection and Tracking</h3>
+      <p class="tags">YOLOv7 · SORT · DroneKit · Pixhawk · Raspberry Pi 4</p>
+      <p>A drone that detects a target and keeps it centred in frame, built with a teammate. YOLOv7 reached over 90% AP on a roughly 1000-image single-class set. Detection runs on a ground station, which sends target coordinates back over telemetry.</p>
+      <p class="flow">camera <b>→</b> ground station (YOLOv7 + SORT) <b>→</b> telemetry <b>→</b> Pixhawk <b>→</b> target stays centred</p>
+      <p class="links"><span>team project</span><a href="https://github.com/SuneethJerri/Object-Detection-and-Tracking-using-UAV">code →</a></p>
+    </article>
   </section>
 
   <section id="about">
     <h2>About</h2>
-    <p>I'm doing my M.Tech in IT at IIIT Allahabad (CGPA 8.17, 2025-2027) after a B.Tech in CSE at Keshav Memorial Institute of Technology. I'm also a teaching assistant for Cybersecurity and Computer Graphics &amp; Visualization. GATE 2025 qualified in CS and DA.</p>
-    <p>Python, C/C++, SQL, PyTorch, OpenCV, Hugging Face, FastAPI, Docker.</p>
+    <p>I'm a teaching assistant for Cybersecurity and for Computer Graphics &amp; Visualization at IIIT Allahabad, and I qualified in GATE 2025 in both CS and Data Science &amp; AI.</p>
+    <h3>Education</h3>
+    <ul>
+      <li>M.Tech, Information Technology (Robotics &amp; Machine Intelligence), IIIT Allahabad · 2025–2027 · CGPA 8.17 / 10</li>
+      <li>B.Tech, Computer Science and Engineering, Keshav Memorial Institute of Technology · 2020–2024 · CGPA 7.53 / 10</li>
+    </ul>
+    <h3>Skills</h3>
+    <ul>
+      <li>Languages: Python, C/C++, SQL</li>
+      <li>Libraries: PyTorch, scikit-learn, OpenCV, NumPy, Pandas, Hugging Face, Transformers, FastAPI</li>
+      <li>Tools: Git, Linux, Docker, Wireshark</li>
+    </ul>
   </section>
 
   <section id="contact">
     <h2>Contact</h2>
-    <p><a href="mailto:suneeth47@gmail.com">suneeth47@gmail.com</a> · <a href="https://github.com/SuneethJerri">GitHub</a> · <a href="https://linkedin.com/in/suneeth-jerri">LinkedIn</a> · <a href="cv-suneeth-jerri-portfolio.pdf">CV (PDF)</a></p>
+    <p>Email is the best way to reach me: <a href="mailto:suneeth47@gmail.com">suneeth47@gmail.com</a>. I'm also on <a href="https://github.com/SuneethJerri">GitHub</a> and <a href="https://linkedin.com/in/suneeth-jerri">LinkedIn</a>.</p>
   </section>
 </main>
+<footer><span>© Suneeth Jerri</span><a href="#top">back to top ↑</a></footer>
 </body>
 </html>
