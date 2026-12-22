@@ -163,7 +163,7 @@
     <article class="project">
       <h3>Constrained SPSA for Autonomous Sim Racing</h3>
       <p class="tags">RL · constrained SPSA · LiDAR control</p>
-      <p>I tuned a Follow-the-Gap LiDAR controller over 22 circuits (17 train, 5 test). SPSA is a gradient-free way to tune parameters from noisy runs, and the constrained version has to finish every lap. How the controller was parameterised mattered more than which optimiser I used.</p>
+      <p>I tuned a Follow-the-Gap LiDAR controller over 22 circuits (17 train, 5 test). SPSA is a gradient-free way to tune parameters from rollouts, and the constrained version adds a completion constraint: lap time is minimised only while the controller keeps finishing laps. The shipped controller never ran on the 5 test circuits. It finished one unseen circuit (Montreal) at 0.540 of the untuned lap time, and an earlier controller from the same method finished all 5 test circuits at 0.685. How the controller was parameterised mattered more than which optimiser I used.</p>
       <div class="figs">
       <figure class="fig">
         <figcaption>Lap time on the 17 training circuits, relative to the untuned controller</figcaption>
