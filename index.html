@@ -23,18 +23,18 @@
   }
   * { box-sizing: border-box; }
   html { scrollbar-color: var(--edge) var(--bg); }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.65 var(--sans); }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.7 var(--sans); }
   ::selection { background: var(--accent); color: var(--on-accent); }
-  main, header, footer { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+  .layout { max-width: 46rem; margin: 0 auto; padding: 0 1.5rem; }
   a { color: var(--accent); text-underline-offset: 3px; }
   a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
-  header { padding-top: 3.5rem; }
+  header { padding-top: 3.5rem; padding-bottom: 1rem; }
   h1 { font-family: var(--mono); font-weight: 700; font-size: 2.5rem; line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 .5rem; }
-  @media (min-width: 40rem) { h1 { font-size: 3.5rem; } }
-  .affil { font: .9rem var(--mono); color: var(--muted); margin: 0 0 1.5rem; }
-  .lede { font-size: 1.3rem; line-height: 1.5; max-width: 36rem; margin: 0 0 1.5rem; text-wrap: pretty; }
-  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0 0 1.5rem; }
+  @media (min-width: 40rem) { h1 { font-size: 3.25rem; } }
+  .affil { font: .9rem/1.5 var(--mono); color: var(--muted); margin: 0 0 2rem; }
+  .lede { font-size: 1.25rem; line-height: 1.55; max-width: 36rem; margin: 0 0 2rem; text-wrap: pretty; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0 0 2rem; }
   .btn { font: 600 .95rem var(--mono); text-decoration: none; padding: .7rem 1.1rem; border: 1px solid var(--accent); border-radius: 4px; }
   .btn.primary { background: var(--accent); color: var(--on-accent); }
   .btn.secondary { color: var(--accent); }
@@ -43,38 +43,51 @@
   nav a { color: var(--muted); text-decoration: none; padding: .75rem 0; }
   nav a:hover { color: var(--accent); }
 
-  section { padding: 2.5rem 0 .5rem; }
-  h2 { font: 600 1.35rem/1.2 var(--mono); margin: 0 0 1.5rem; }
-  #projects > h2 { margin-bottom: .5rem; }
+  section { padding: 3.5rem 0 .5rem; }
+  h2 { font: 600 1.5rem/1.2 var(--mono); margin: 0 0 2rem; }
+  #projects > h2 { margin-bottom: 1rem; }
 
-  .project { border-top: 1px solid var(--line); padding: 1.5rem 0 1rem; }
-  .project:first-of-type { border-top: 0; }
-  .project h3 { font: 600 1.1rem/1.35 var(--mono); margin: 0 0 .25rem; text-wrap: balance; }
-  .tags { font: .875rem var(--mono); color: var(--muted); margin: 0 0 .75rem; }
-  .project p { margin: 0 0 1rem; max-width: 40rem; }
-  .project p.tags { margin-bottom: .75rem; }
-  .links { font: .9rem var(--mono); display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.25rem; color: var(--muted); margin: 1rem 0 0 !important; }
+  .project { border-top: 1px solid var(--line); padding: 2.5rem 0 2rem; }
+  .project:first-of-type { border-top: 0; padding-top: 1rem; }
+  .project h3 { font: 600 1.15rem/1.35 var(--mono); margin: 0 0 .4rem; text-wrap: balance; }
+  .tags { font: .875rem/1.6 var(--mono); color: var(--muted); margin: 0 0 1rem; }
+  .project p { margin: 0 0 1.5rem; max-width: 42rem; }
+  .project p.tags { margin-bottom: 1.25rem; }
+  .links { font: .9rem var(--mono); display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.25rem; color: var(--muted); margin: 1.5rem 0 0 !important; }
   .links a { padding: .35rem 0; }
 
   /* result charts: bar width comes from --v (0-100); every value is also printed as text */
-  .fig { font: .9rem var(--mono); margin: 0 0 1rem; max-width: 40rem; }
-  .fig figcaption { color: var(--muted); margin-bottom: .5rem; }
+  .fig { font: .9rem var(--mono); margin: 0 0 2rem; }
+  .fig figcaption { color: var(--muted); line-height: 1.5; margin-bottom: .75rem; }
   .fig dl { margin: 0; }
-  .row { display: grid; grid-template-columns: 9.5rem 1fr 5.5rem; gap: .6rem; align-items: center; margin: .35rem 0; }
+  .row { display: grid; grid-template-columns: 9.5rem 1fr 5.5rem; gap: .75rem; align-items: center; margin: .6rem 0; }
   .row dt, .row dd { margin: 0; }
-  .track { background: var(--bar); box-shadow: inset 0 0 0 1px var(--edge); height: .8rem; border-radius: 2px; overflow: hidden; }
+  .track { background: var(--bar); box-shadow: inset 0 0 0 1px var(--edge); height: .9rem; border-radius: 2px; overflow: hidden; }
   .track i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--muted); }
   .row.hi .track i { background: var(--accent); }
   .row.hi { color: var(--accent); }
   .val { text-align: right; font-variant-numeric: tabular-nums; }
-  .note { color: var(--muted); margin: .4rem 0 0; }
+  .note { color: var(--muted); margin: .6rem 0 0; }
   .flow { font: .9rem/1.8 var(--mono); color: var(--muted); }
   .flow b { color: var(--accent); font-weight: 400; }
 
-  #about h3 { font: 600 .95rem var(--mono); color: var(--muted); margin: 1.5rem 0 .25rem; }
+  #about h3 { font: 600 .95rem var(--mono); color: var(--muted); margin: 2rem 0 .5rem; }
   #about p, #about ul { max-width: 38rem; margin: 0; }
   #about ul { padding-left: 1.1rem; }
-  footer { padding: 2.5rem 1.25rem 4rem; font: .9rem var(--mono); color: var(--muted); display: flex; justify-content: space-between; }
+  #about li { margin-bottom: .4rem; }
+  footer { padding: 3rem 0 4rem; font: .9rem var(--mono); color: var(--muted); display: flex; justify-content: space-between; }
+  /* desktop: identity as a sticky left column, projects use the right two thirds */
+  @media (min-width: 64rem) {
+    .layout { max-width: 84rem; padding: 0 3.5rem; display: grid; grid-template-columns: 23rem minmax(0, 1fr); column-gap: 5rem; }
+    header { padding-top: 4.5rem; }
+    h1 { font-size: 2.75rem; }
+    .lede { font-size: 1.15rem; }
+    section:first-child { padding-top: 4.5rem; }
+    footer { grid-column: 1 / -1; }
+  }
+  @media (min-width: 64rem) and (min-height: 46rem) {
+    header { position: sticky; top: 0; align-self: start; }
+  }
   @media (max-width: 34rem) {
     .row { grid-template-columns: 1fr 5.5rem; row-gap: .25rem; }
     .row .track { grid-column: 1 / -1; grid-row: 2; }
@@ -84,6 +97,7 @@
 </style>
 </head>
 <body>
+<div class="layout">
 <header>
   <h1>Suneeth Jerri</h1>
   <p class="affil">M.Tech, Robotics &amp; Machine Intelligence · IIIT Allahabad</p>
@@ -195,5 +209,6 @@
   </section>
 </main>
 <footer><span>© Suneeth Jerri</span><a href="#top">back to top ↑</a></footer>
+</div>
 </body>
 </html>
