@@ -41,7 +41,7 @@
 
   section { padding: 3.5rem 0 .5rem; }
   h2 { font: 600 1.5rem/1.2 var(--mono); margin: 0 0 2rem; }
-  #projects > h2 { margin-bottom: 1rem; }
+  #thesis > h2, #projects > h2 { margin-bottom: 1rem; }
 
   .project { border-top: 1px solid var(--line); padding: 2.5rem 0 2rem; }
   .project:first-of-type { border-top: 0; padding-top: 1rem; }
@@ -68,7 +68,7 @@
   .flow b { color: var(--accent); font-weight: 400; }
 
   /* claim left, evidence right when the projects column is wide enough */
-  #projects { container: proj / inline-size; }
+  #thesis, #projects { container: proj / inline-size; }
   @container proj (min-width: 50rem) {
     .project { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; grid-template-rows: auto auto auto 1fr; column-gap: 3rem; }
     .project > * { grid-column: 1; }
@@ -82,7 +82,7 @@
     .figs .flow { margin: 0; }
   }
   #about h3 { font: 600 .95rem var(--mono); color: var(--muted); margin: 2rem 0 .5rem; }
-  #about p, #about ul { max-width: 38rem; margin: 0; }
+  #about p, #about ul { max-width: 38rem; margin: 0 0 1rem; }
   #about ul { padding-left: 1.1rem; }
   #about li { margin-bottom: .4rem; }
   footer { padding: 3rem 0 4rem; font: .9rem var(--mono); color: var(--muted); display: flex; justify-content: space-between; }
@@ -116,10 +116,30 @@
     <a class="btn primary" href="mailto:suneeth47@gmail.com">Email me</a>
     <a class="btn secondary" href="cv-suneeth-jerri-portfolio.pdf">CV (PDF)</a>
   </p>
-  <nav aria-label="Sections"><a href="#projects">projects</a><a href="#about">about</a><a href="#contact">contact</a></nav>
+  <nav aria-label="Sections"><a href="#thesis">thesis</a><a href="#projects">projects</a><a href="#about">about</a><a href="#contact">contact</a></nav>
 </header>
 
 <main>
+  <section id="thesis">
+    <h2>Thesis</h2>
+    <article class="project">
+      <h3>Benchmark Validity &amp; Continual Learning under Distribution Shift</h3>
+      <p class="tags">Python · PyTorch · continual learning · encrypted traffic classification</p>
+      <p>My thesis started from a widely used encrypted-traffic drift benchmark (ISCX to VNAT). A probe on the pcap link-layer type alone separates the two datasets at about 100%, so most of the apparent drift is a capture artifact, not concept drift. Rewriting only the capture wrapper changed the result.</p>
+      <p>Before building a controller that learns when to retrain, I tested whether timing matters. An oracle schedule gained nothing over the best fixed one at matched compute across 5 configurations, using a threshold I pre-registered and froze before reading results. On these drift settings, whether to adapt mattered more than when.</p>
+      <div class="figs">
+        <figure class="fig">
+          <figcaption>VNAT transfer accuracy across 4 architectures</figcaption>
+          <dl>
+            <div class="row"><dt>original capture</dt><dd class="track" aria-hidden="true"><i style="--v:3.78"></i></dd><dd class="val">3.78%</dd></div>
+            <div class="row hi"><dt>rewritten wrapper</dt><dd class="track" aria-hidden="true"><i style="--v:98.03"></i></dd><dd class="val">98.03%</dd></div>
+          </dl>
+        </figure>
+      </div>
+      <p class="links"><span>M.Tech thesis · ongoing</span><span>no public repo yet</span></p>
+    </article>
+  </section>
+
   <section id="projects">
     <h2>Projects</h2>
 
@@ -145,22 +165,6 @@
       </figure>
       </div>
       <p class="links"><span>2026</span><a href="https://github.com/SuneethJerri/constrained-spsa-racing">code →</a></p>
-    </article>
-
-    <article class="project">
-      <h3>Benchmark Validity &amp; Continual Learning under Distribution Shift</h3>
-      <p class="tags">Python · PyTorch · continual learning · encrypted traffic</p>
-      <p>A widely used encrypted-traffic drift benchmark turned out to be largely a capture artifact in the pcap link layer, not concept drift. Rewriting only the capture wrapper changed the result. Separately, an oracle retraining schedule gained nothing over the best fixed one, so on these drift settings when to adapt mattered less than whether to.</p>
-      <div class="figs">
-      <figure class="fig">
-        <figcaption>VNAT transfer accuracy across 4 architectures</figcaption>
-        <dl>
-          <div class="row"><dt>original capture</dt><dd class="track" aria-hidden="true"><i style="--v:3.78"></i></dd><dd class="val">3.78%</dd></div>
-          <div class="row hi"><dt>rewritten wrapper</dt><dd class="track" aria-hidden="true"><i style="--v:98.03"></i></dd><dd class="val">98.03%</dd></div>
-        </dl>
-      </figure>
-      </div>
-      <p class="links"><span>M.Tech thesis · ongoing</span><span>no public repo yet</span></p>
     </article>
 
     <article class="project">
@@ -209,12 +213,17 @@
 
   <section id="about">
     <h2>About</h2>
-    <p>I'm a teaching assistant for Cybersecurity and for Computer Graphics &amp; Visualization at IIIT Allahabad, and I qualified in GATE 2025 in both CS and Data Science &amp; AI.</p>
+    <p>I'm an M.Tech student in Robotics and Machine Intelligence at IIIT Allahabad. Most of what I do comes down to one question: does the result hold up? I've asked it of a racing controller (constrained SPSA against CMA-ES and random search at the same budget), of a drift benchmark that turned out to measure how the data was captured, and of a loss meant to stop vision-language models from inventing objects.</p>
+    <p>Alongside the research I build the systems around the models: a text-to-SQL platform where the LLM can't write to the database, and a drone that tracks a target.</p>
+    <p>I also teach. I'm a teaching assistant for Cybersecurity and for Computer Graphics &amp; Visualization at IIIT Allahabad.</p>
     <h3>Education</h3>
     <ul>
       <li>M.Tech, Information Technology (Robotics &amp; Machine Intelligence), IIIT Allahabad · 2025–2027 · CGPA 8.17 / 10</li>
       <li>B.Tech, Computer Science and Engineering, Keshav Memorial Institute of Technology · 2020–2024 · CGPA 7.53 / 10</li>
+      <li>GATE 2025 qualified in Computer Science and in Data Science &amp; AI</li>
     </ul>
+    <h3>Coursework</h3>
+    <p>Mathematics for IT, Machine Learning, Deep Learning, Control Systems</p>
     <h3>Skills</h3>
     <ul>
       <li>Languages: Python, C/C++, SQL</li>
