@@ -50,9 +50,7 @@
   h1 { font-family: var(--mono); font-weight: 700; font-size: 2.5rem; line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 .5rem; }
   @media (min-width: 40rem) { h1 { font-size: 3.25rem; } }
   .affil { font: .9rem/1.5 var(--mono); color: var(--muted); margin: 0 0 2rem; }
-  .lede { font-size: 1.25rem; line-height: 1.55; max-width: 36rem; margin: 0 0 1.25rem; text-wrap: balance; }
-  .proof { font: .875rem/1.55 var(--mono); color: var(--muted); max-width: 22rem; margin: 0 0 2rem; text-wrap: pretty; }
-  .proof b { color: var(--accent); font-weight: 600; }
+  .lede { font-size: 1.25rem; line-height: 1.55; max-width: 36rem; margin: 0 0 2rem; text-wrap: balance; }
   .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0 0 2rem; }
   .btn { font: 600 .95rem var(--mono); text-decoration: none; padding: .7rem 1.1rem; border: 1px solid var(--accent); border-radius: 4px; }
   .btn.primary { background: var(--accent); color: var(--on-accent); }
@@ -83,7 +81,7 @@
   .fig { font: .9rem var(--mono); margin: 0 0 2rem; }
   .fig figcaption { color: var(--muted); line-height: 1.5; margin-bottom: .75rem; }
   .fig dl { margin: 0; }
-  .row { display: grid; grid-template-columns: 9.5rem 1fr 5.5rem; gap: .75rem; align-items: center; margin: .6rem 0; }
+  .row { display: grid; grid-template-columns: 11.5rem 1fr 5.5rem; gap: .75rem; align-items: center; margin: .6rem 0; }
   .row dt, .row dd { margin: 0; }
   .track { background: var(--bar); box-shadow: inset 0 0 0 1px var(--edge); height: .9rem; border-radius: 2px; overflow: hidden; }
   .track i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--muted); }
@@ -178,7 +176,6 @@
   <h1>Suneeth Jerri</h1>
   <p class="affil">M.Tech, Robotics &amp; Machine Intelligence · IIIT Allahabad</p>
   <p class="lede">I work on and study reinforcement learning and stochastic approximation.</p>
-  <p class="proof"><b>17.0 / 17</b> training circuits finished with constrained SPSA, vs 14.3 for CMA-ES (same budget, 3 seeds)</p>
   <p class="actions">
     <a class="btn primary" href="mailto:suneeth47@gmail.com">Email me</a>
     <a class="btn secondary" href="cv-suneeth-jerri-portfolio.pdf">CV (PDF)</a>
@@ -209,8 +206,7 @@
     <article class="project">
       <h3>Benchmark Validity &amp; Continual Learning under Distribution Shift</h3>
       <p class="tags">Python · PyTorch · continual learning · encrypted traffic classification</p>
-      <p>My M.Tech thesis studies how continual-learning methods are evaluated under distribution shift, using encrypted traffic classification as the testbed.</p>
-      <p>The question behind it: how should continual-learning methods be evaluated under distribution shift, so that the numbers mean what they claim?</p>
+      <p>My M.Tech thesis asks how continual-learning methods should be evaluated under distribution shift, so that the numbers mean what they claim. Encrypted traffic classification is the testbed.</p>
       <div class="figs">
         <figure class="media" data-slot="images/thesis.jpg"><img src="images/thesis.jpg" alt="Diagram of the thesis setup" decoding="async" onerror="this.closest('.media').classList.add('empty')"></figure>
         <figure class="fig">
@@ -230,18 +226,18 @@
     <article class="project">
       <h3>Constrained SPSA for Autonomous Sim Racing</h3>
       <p class="tags">RL · constrained SPSA · LiDAR control</p>
-      <p>I tuned a Follow-the-Gap LiDAR controller over 22 circuits (17 train, 5 test). SPSA is a gradient-free way to tune parameters from rollouts, and the constrained version minimises lap time only while the controller keeps finishing laps. How the controller was parameterised mattered more than which optimiser I used.</p>
+      <p>I tuned a Follow-the-Gap LiDAR controller over 22 circuits (17 train, 5 test). SPSA (simultaneous perturbation stochastic approximation) is a gradient-free way to tune parameters from rollouts, and the constrained version minimises lap time only while the controller keeps finishing laps. How the controller was parameterised mattered more than which optimiser I used.</p>
       <div class="figs">
         <figure class="media" data-slot="images/spsa.jpg"><img src="images/spsa.jpg" alt="Sim-racing controller driving a lap" decoding="async" onerror="this.closest('.media').classList.add('empty')"></figure>
       <figure class="fig">
           <figcaption>Lap time relative to the untuned controller (lower is faster). Every lap finished.</figcaption>
           <dl>
             <div class="row"><dt>untuned</dt><dd class="track" aria-hidden="true"><i style="--v:100"></i></dd><dd class="val">1.000</dd></div>
-            <div class="row hi"><dt>shipped, train</dt><dd class="track" aria-hidden="true"><i style="--v:59.6"></i></dd><dd class="val">0.596</dd></div>
-            <div class="row hi"><dt>shipped, Montreal</dt><dd class="track" aria-hidden="true"><i style="--v:54"></i></dd><dd class="val">0.540</dd></div>
-            <div class="row"><dt>earlier, 5 test</dt><dd class="track" aria-hidden="true"><i style="--v:68.5"></i></dd><dd class="val">0.685</dd></div>
+            <div class="row hi"><dt>tuned · 17 train</dt><dd class="track" aria-hidden="true"><i style="--v:59.6"></i></dd><dd class="val">0.596</dd></div>
+            <div class="row hi"><dt>tuned · Montreal</dt><dd class="track" aria-hidden="true"><i style="--v:54"></i></dd><dd class="val">0.540</dd></div>
+            <div class="row"><dt>earlier tuning · test</dt><dd class="track" aria-hidden="true"><i style="--v:68.5"></i></dd><dd class="val">0.685</dd></div>
           </dl>
-          <p class="note">Montreal was never used in tuning. The shipped controller never ran on the 5 test circuits, so an earlier controller from the same method is shown for those.</p>
+          <p class="note">"Tuned" is the final controller. Montreal was never used in tuning. The final controller never ran on the 5 test circuits, so "earlier tuning", a previous controller from the same method, is shown for those.</p>
         </figure>
       <figure class="fig">
         <figcaption>Training circuits finished at the same rollout budget (3 seeds)</figcaption>
@@ -252,17 +248,17 @@
         </dl>
       </figure>
       </div>
-      <p class="links"><span>2026</span><a href="https://github.com/SuneethJerri/constrained-spsa-racing">code →</a></p>
+      <p class="links"><span>2026</span><a href="https://github.com/SuneethJerri/constrained-spsa-racing" aria-label="Constrained SPSA code on GitHub">code →</a></p>
     </article>
 
     <article class="project">
       <h3>Attention-Grounded VLM Regularization</h3>
       <p class="tags">PyTorch · Qwen2-VL · LoRA · GroundingDINO · SAM</p>
-      <p>Vision-language models sometimes describe objects that are not in the image. I added a loss that ties the model's attention to where objects actually are, trained with masks produced automatically from COCO captions, GroundingDINO and SAM. Hallucinated objects on CHAIR fell by nearly 50%.</p>
+      <p>Vision-language models sometimes describe objects that are not in the image. I added a loss that ties the model's attention to where objects actually are, trained with masks produced automatically from COCO captions, GroundingDINO and SAM. Hallucinated objects on the CHAIR benchmark fell by nearly 50%.</p>
       <div class="figs">
         <figure class="media" data-slot="images/vlm.jpg"><img src="images/vlm.jpg" alt="Example of the VLM before and after grounding" decoding="async" onerror="this.closest('.media').classList.add('empty')"></figure>
       <figure class="fig">
-        <figcaption>POPE precision (higher is better)</figcaption>
+        <figcaption>POPE benchmark precision (higher is better)</figcaption>
         <dl>
           <div class="row"><dt>baseline</dt><dd class="track" aria-hidden="true"><i style="--v:75.18"></i></dd><dd class="val">75.18%</dd></div>
           <div class="row hi"><dt>grounded</dt><dd class="track" aria-hidden="true"><i style="--v:85"></i></dd><dd class="val">85.00%</dd></div>
@@ -287,7 +283,7 @@
         </dl>
       </figure>
       </div>
-      <p class="links"><span>2026</span><a href="https://github.com/SuneethJerri/tickerql">code →</a><a href="https://tickerql.vercel.app">live →</a></p>
+      <p class="links"><span>2026</span><a href="https://github.com/SuneethJerri/tickerql" aria-label="TickerQL code on GitHub">code →</a><a href="https://tickerql.vercel.app" aria-label="TickerQL live demo">live →</a></p>
     </article>
 
     <article class="project">
@@ -298,7 +294,7 @@
         <figure class="media" data-slot="images/uav.jpg"><img src="images/uav.jpg" alt="The UAV tracking a target" decoding="async" onerror="this.closest('.media').classList.add('empty')"></figure>
       <p class="flow">camera <b>→</b> ground station (YOLOv7 + SORT) <b>→</b> telemetry <b>→</b> Pixhawk <b>→</b> target stays centred</p>
       </div>
-      <p class="links"><span>team project</span><a href="https://github.com/SuneethJerri/Object-Detection-and-Tracking-using-UAV">code →</a></p>
+      <p class="links"><span>team project</span><a href="https://github.com/SuneethJerri/Object-Detection-and-Tracking-using-UAV" aria-label="UAV tracking code on GitHub">code →</a></p>
     </article>
   </section>
 
