@@ -48,7 +48,7 @@
   }
   :root[data-theme="light"] {
       --bg: #f6f6f5; --fg: #1a1918; --muted: #5a5753; --line: #dcdbd8;
-      --accent: #b34700; --accent-hi: #9a3b00; --on-accent: #ffffff; --bar: #eaeae8; --edge: #c2c0bc;
+      --accent: #6f4fc4; --accent-hi: #5a3ca8; --on-accent: #ffffff; --bar: #eaeae8; --edge: #c2c0bc;
       color-scheme: light;
   }
   * { box-sizing: border-box; }
@@ -77,8 +77,8 @@
   nav a { color: var(--muted); text-decoration: none; padding: .75rem 0; }
   nav a, .links a { transition: color .15s ease-out; }
   nav a:hover, nav a[aria-current] { color: var(--accent); }
-  #theme { margin-left: auto; font: inherit; color: var(--muted); background: none; border: 0; padding: .75rem 0; cursor: pointer; transition: color .15s ease-out; }
-  #theme:hover { color: var(--accent); }
+  #theme { position: fixed; top: 1rem; right: 1rem; z-index: 10; font: .85rem var(--mono); color: var(--muted); background: var(--bg); border: 1px solid var(--edge); border-radius: 4px; padding: .4rem .8rem; cursor: pointer; transition: color .15s ease-out, border-color .15s ease-out; }
+  #theme:hover { color: var(--accent); border-color: var(--accent); }
   #theme:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
   section { padding: 3.5rem 0 .5rem; }
@@ -164,7 +164,7 @@
   @media (max-width: 69.99rem) {
     .layout { padding-top: 3.5rem; }
     header { display: contents; }
-    nav { position: sticky; top: 0; z-index: 5; background: var(--bg); padding-top: .25rem; margin-top: -.25rem; }
+    nav { position: sticky; top: 0; z-index: 5; background: var(--bg); padding-top: .25rem; margin-top: -.25rem; padding-right: 5.5rem; }
     section { scroll-margin-top: 3rem; }
   }
   @media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }
@@ -196,7 +196,8 @@
     <a class="btn primary" href="mailto:suneeth47@gmail.com">Email me</a>
     <a class="btn secondary" href="cv-suneeth-jerri-portfolio.pdf">CV (PDF)</a>
   </p>
-  <nav aria-label="Sections"><a href="#about">about</a><a href="#thesis">thesis</a><a href="#projects">projects</a><a href="#contact">contact</a><button id="theme" type="button"></button></nav>
+  <nav aria-label="Sections"><a href="#about">about</a><a href="#thesis">thesis</a><a href="#projects">projects</a><a href="#contact">contact</a></nav>
+  <button id="theme" type="button"></button>
 </header>
 
 <main>
