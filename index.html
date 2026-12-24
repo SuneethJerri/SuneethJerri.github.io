@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Suneeth Jerri — RL &amp; robotics research</title>
 <meta name="description" content="Suneeth Jerri works on and studies reinforcement learning and stochastic approximation.">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f6f5" media="(prefers-color-scheme: light)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' text-anchor='middle' fill='%23ff8a1f'%3ESJ%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Suneeth Jerri — RL &amp; robotics research">
@@ -32,10 +33,17 @@
 <style>
   :root {
     --bg: #0a0a0a; --fg: #ece7e1; --muted: #a39a90; --line: #2a2420;
-    --accent: #ff8a1f; --on-accent: #0a0a0a; --bar: #1d1915; --edge: #4a4036;
+    --accent: #ff8a1f; --accent-hi: #ffa04d; --on-accent: #0a0a0a; --bar: #1d1915; --edge: #4a4036;
     --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
     --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
     color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f6f6f5; --fg: #1a1918; --muted: #5a5753; --line: #dcdbd8;
+      --accent: #b34700; --accent-hi: #9a3b00; --on-accent: #ffffff; --bar: #eaeae8; --edge: #c2c0bc;
+      color-scheme: light;
+    }
   }
   * { box-sizing: border-box; }
   html { scrollbar-color: var(--edge) var(--bg); }
@@ -56,7 +64,7 @@
   .btn.primary { background: var(--accent); color: var(--on-accent); }
   .btn.secondary { color: var(--accent); }
   .btn { transition: background-color .15s ease-out, color .15s ease-out, transform .1s ease-out; }
-  .btn.primary:hover { background: #ffa04d; text-decoration: none; }
+  .btn.primary:hover { background: var(--accent-hi); text-decoration: none; }
   .btn.secondary:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); text-decoration: none; }
   .btn:active { transform: translateY(1px); }
   nav { font: .9rem var(--mono); display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
@@ -65,7 +73,8 @@
   nav a:hover, nav a[aria-current] { color: var(--accent); }
 
   section { padding: 3.5rem 0 .5rem; }
-  h2 { font: 600 .95rem/1.2 var(--mono); letter-spacing: .06em; color: var(--accent); margin: 0 0 1.5rem; }
+  section + section { border-top: 1px solid var(--edge); padding-top: 4.5rem; margin-top: 1.5rem; }
+  h2 { font: 700 1.2rem/1.2 var(--mono); letter-spacing: .02em; color: var(--accent); margin: 0 0 1.5rem; }
   #about > h2, #thesis > h2, #projects > h2 { margin-bottom: 1rem; }
 
   .project { border-top: 1px solid var(--line); padding: 2.5rem 0 2rem; }
@@ -95,8 +104,6 @@
   .row.hi { color: var(--accent); }
   .val { text-align: right; font-variant-numeric: tabular-nums; }
   .note { color: var(--muted); line-height: 1.6; margin: .6rem 0 0; }
-  .flow { font: .9rem/1.8 var(--mono); color: var(--muted); text-wrap: pretty; }
-  .flow b { color: var(--accent); font-weight: 400; }
 
   /* claim left, evidence right when the projects column is wide enough */
   #about, #thesis, #projects { container: proj / inline-size; }
@@ -111,7 +118,6 @@
     .figs .row .track { grid-column: 1 / -1; grid-row: 2; }
     .figs .row .val { grid-row: 1; grid-column: 2; }
     .figs .row dt { grid-row: 1; grid-column: 1; }
-    .figs .flow { margin: 0; }
   }
   .facts { margin: 0; }
   .facts > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .75rem; padding: .75rem 0; border-top: 1px solid var(--line); }
@@ -170,7 +176,7 @@
     <video src="images/spsa.mp4" autoplay muted loop playsinline preload="metadata" onerror="this.closest('.media').classList.add('empty')"></video>
   Preview the empty slots at index.html?placeholders
 -->
-<div class="layout">
+<div class="layout" id="top">
 <header>
   <figure class="media avatar" data-slot="images/profile.jpg"><img src="images/profile.jpg" alt="Photo of Suneeth Jerri" decoding="async" onerror="this.closest('.media').classList.add('empty')"></figure>
   <h1>Suneeth Jerri</h1>
@@ -292,7 +298,15 @@
       <p>A drone that detects a target and keeps it centred in frame, built with a teammate. YOLOv7 reached over 90% AP on a roughly 1000-image single-class set. Detection runs on a ground station, which sends target coordinates back over telemetry.</p>
       <div class="figs">
         <figure class="media" data-slot="images/uav.jpg"><img src="images/uav.jpg" alt="The UAV tracking a target" decoding="async" onerror="this.closest('.media').classList.add('empty')"></figure>
-      <p class="flow">camera <b>→</b> ground station (YOLOv7 + SORT) <b>→</b> telemetry <b>→</b> Pixhawk <b>→</b> target stays centred</p>
+      <figure class="fig">
+        <figcaption>How it works</figcaption>
+        <dl class="facts">
+          <div><dt>accuracy</dt><dd>over 90% AP<span>YOLOv7, about 1000-image single-class set</span></dd></div>
+          <div><dt>detect</dt><dd>YOLOv7 + SORT on a ground station</dd></div>
+          <div><dt>send</dt><dd>target coordinates back over telemetry</dd></div>
+          <div><dt>fly</dt><dd>Pixhawk keeps the target centred</dd></div>
+        </dl>
+      </figure>
       </div>
       <p class="links"><span>team project</span><a href="https://github.com/SuneethJerri/Object-Detection-and-Tracking-using-UAV" aria-label="UAV tracking code on GitHub">code →</a></p>
     </article>
@@ -317,8 +331,14 @@
         Object.keys(links).forEach(function (k) { links[k].removeAttribute('aria-current'); });
         links[e.target.id].setAttribute('aria-current', 'true');
       });
-    }, { rootMargin: '-35% 0px -60% 0px' });
+    }, { rootMargin: '-20% 0px -60% 0px' });
     document.querySelectorAll('main section[id]').forEach(function (sec) { io.observe(sec); });
+    /* short last section never reaches the band: highlight it at the bottom of the page */
+    addEventListener('scroll', function () {
+      if (innerHeight + scrollY < document.documentElement.scrollHeight - 4) return;
+      Object.keys(links).forEach(function (k) { links[k].removeAttribute('aria-current'); });
+      links.contact.setAttribute('aria-current', 'true');
+    }, { passive: true });
   })();
 </script>
 </body>
