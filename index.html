@@ -12,6 +12,11 @@
 <meta property="og:title" content="Suneeth Jerri — RL &amp; robotics research">
 <meta property="og:description" content="Reinforcement learning and stochastic approximation.">
 <meta property="og:url" content="https://suneethjerri.github.io/">
+<meta property="og:image" content="https://suneethjerri.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Suneeth Jerri, RL and robotics research">
+<meta name="twitter:card" content="summary_large_image">
 <script>
   /* theme: saved choice, else the system setting; set before paint to avoid a flash */
   (function () {
@@ -77,7 +82,7 @@
   nav a { color: var(--muted); text-decoration: none; padding: .75rem 0; }
   nav a, .links a { transition: color .15s ease-out; }
   nav a:hover, nav a[aria-current] { color: var(--accent); }
-  #theme { position: fixed; top: 1rem; right: 1rem; z-index: 10; font: .85rem var(--mono); color: var(--muted); background: var(--bg); border: 1px solid var(--edge); border-radius: 4px; padding: .4rem .8rem; cursor: pointer; transition: color .15s ease-out, border-color .15s ease-out; }
+  #theme { position: fixed; top: 1rem; right: 1rem; z-index: 10; font: .9rem var(--mono); color: var(--muted); background: var(--bg); border: 1px solid var(--edge); border-radius: 4px; padding: 0 .9rem; min-height: 2.75rem; cursor: pointer; transition: color .15s ease-out, border-color .15s ease-out; }
   #theme:hover { color: var(--accent); border-color: var(--accent); }
   #theme:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
@@ -91,10 +96,10 @@
   .project h3 { font: 600 1.35rem/1.3 var(--mono); margin: 0 0 .5rem; text-wrap: balance; }
   .tags { font: .875rem/1.6 var(--mono); color: var(--muted); margin: 0 0 1rem; text-wrap: balance; }
   .project p { margin: 0 0 1.5rem; max-width: 42rem; text-wrap: pretty; }
-  .project p:not(.tags):not(.links):not(.note), #about p, #contact p { text-align: justify; hyphens: auto; }
+  .project p:not(.tags):not(.links):not(.note), #about p { text-align: justify; hyphens: auto; }
   .project p.tags { margin-bottom: 1.25rem; }
-  .links { font: .9rem var(--mono); display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.25rem; color: var(--muted); margin: 1.5rem 0 0 !important; }
-  .links a { padding: .6rem 0; }
+  .links { font: .9rem var(--mono); display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.25rem; color: var(--muted); margin: .75rem 0 0 !important; }
+  .links a { padding: .75rem .25rem; }
 
   /* result charts: bar width comes from --v (0-100); every value is also printed as text */
   .fig { font: .9rem var(--mono); margin: 0 0 2rem; }
@@ -355,7 +360,7 @@
       else secs.forEach(function (s) { if (s.getBoundingClientRect().top <= innerHeight * 0.4) id = s.id; });
       if (id === cur) return;
       cur = id;
-      Object.keys(links).forEach(function (k) { links[k].toggleAttribute('aria-current', k === id); });
+      Object.keys(links).forEach(function (k) { if (k === id) links[k].setAttribute('aria-current', 'true'); else links[k].removeAttribute('aria-current'); });
     }
     addEventListener('scroll', update, { passive: true });
     addEventListener('resize', update);
